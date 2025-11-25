@@ -1,0 +1,119 @@
+/* src/assets/styles/Header.css */
+
+/* --- TEMA BASE GLOBAL E TIPOGRAFIA (Minimalista) --- */
+:root {
+    --color-primary: #111111; /* Preto (CTA) */
+    --color-header-bg: #FFFFFF; /* Branco Puro */
+    --color-text: #111111; /* Texto Preto */
+    --color-hover: #333333; /* Cinza Escuro (Hover) */
+    --color-border: #E5E5E5; /* Bordas e Linhas */
+    --font-family-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 1. LAYOUT GERAL DO HEADER */
+.main-header {
+    background-color: var(--color-header-bg);
+    color: var(--color-text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 20px; /* Padding no header para desktop */
+}
+
+/* 2. ESTILOS DE LINKS E BOTÕES (Desktop Padrão) */
+.logo-link span {
+    color: var(--color-text) !important;
+}
+
+.navbar-links,
+.navbar-actions {
+    display: flex; /* ESSENCIAL: Garante alinhamento horizontal no desktop */
+    align-items: center;
+    padding: 0;
+}
+
+.navbar-links {
+    gap: 20px;
+}
+
+.navbar-actions {
+    gap: 15px;
+}
+
+.nav-item,
+.header-logout-btn,
+.cart-link {
+    color: var(--color-text);
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-item:hover,
+.header-logout-btn:hover {
+    color: var(--color-hover) !important;
+}
+
+/* 3. ESTILOS DE MOBILE (MENU HAMBURGUER) */
+
+.menu-toggle {
+    display: none; /* Oculto no desktop */
+    color: var(--color-text);
+}
+
+@media (max-width: 800px) {
+    /* Exibe o botão hamburguer */
+    .menu-toggle {
+        display: block; 
+    }
+    
+    /* Configura o layout de sobreposição total do menu */
+    .navbar {
+        flex-wrap: wrap; /* Permite que os links quebrem a linha */
+    }
+
+    /* Esconde os links por padrão no mobile */
+    .navbar-links,
+    .navbar-actions {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        padding: 15px 0;
+        background-color: var(--color-header-bg);
+        border-top: 1px solid var(--color-border);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        position: absolute;
+        left: 0;
+        z-index: 900;
+    }
+    
+    .navbar-links {
+        top: 60px; /* Posiciona abaixo do Header */
+    }
+    .navbar-actions {
+        top: 180px; /* Posiciona abaixo dos links principais (aprox.) */
+    }
+
+    /* Regra para abrir o menu quando a classe 'open' está presente */
+    .navbar-links.open,
+    .navbar-actions.open {
+        display: flex; 
+    }
+    
+    .nav-item, .header-logout-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+}

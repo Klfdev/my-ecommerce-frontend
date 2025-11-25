@@ -1,0 +1,119 @@
+/* src/assets/styles/AuthForms.css */
+
+/* --- 1. Contêiner Geral da Autenticação --- */
+.auth-box {
+    max-width: 400px; /* Largura máxima ideal para formulários */
+    margin: 50px auto; /* Centraliza na página */
+    padding: 30px;
+    background-color: #ffffff; /* Fundo branco para o box */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border: 1px solid #e0e0e0;
+}
+
+.login-form-container, .register-form-container {
+    text-align: center;
+}
+
+.auth-box h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+/* --- 2. Elementos do Formulário (Formulário, Grupos e Labels) --- */
+.login-form, .register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaçamento vertical entre os grupos de formulário */
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #007bff; /* Destaca a borda ao focar */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* --- 3. Botões e Ações --- */
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff; /* Azul primário */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.submit-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+/* Links secundários (Login/Cadastro) */
+.register-link, .login-link {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.register-link a, .login-link a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover, .login-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- 4. Mensagens de Status (Erro e Sucesso) --- */
+.error-message {
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #fdd; /* Fundo vermelho claro */
+    color: #dc3545; /* Texto vermelho escuro */
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.success-message {
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #d4edda; /* Fundo verde claro */
+    color: #155724; /* Texto verde escuro */
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-align: left;
+}

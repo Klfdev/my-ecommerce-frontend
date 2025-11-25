@@ -1,0 +1,104 @@
+/* src/assets/styles/Home.css (Atualização Minimalista) */
+
+/* Fundo da Página (usando a variável global) */
+body {
+    background-color: var(--color-background, #FFFFFF); 
+    font-family: var(--font-family-sans);
+}
+
+/* 1. HERO SECTION (Fundo Escuro para Alto Contraste) */
+.hero-section {
+    /* Fundo Preto Sólido (ou usar uma imagem de alta qualidade com overlay) */
+    background-color: var(--color-primary, #111111); 
+    
+    color: white; /* Texto Branco no Fundo Preto */
+    text-align: center;
+    padding: 100px 20px;
+    margin-bottom: 50px;
+    /* ... (outros estilos) */
+}
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    /* ... */
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    /* ... */
+}
+
+/* 2. Botão CTA */
+.hero-cta-button {
+    background-color: var(--color-header-bg, #FFFFFF); /* Fundo Branco */
+    color: var(--color-primary, #111111); /* Texto Preto */
+    border: 2px solid var(--color-primary, #111111); /* Borda Sólida */
+    font-weight: bold;
+}
+
+.hero-cta-button:hover {
+    background-color: var(--color-primary, #111111); /* Inverte as cores no hover */
+    color: var(--color-header-bg, #FFFFFF);
+    transform: translateY(-3px);
+}
+.category-grid {
+    display: grid;
+    /* 4 colunas no desktop, com ajuste automático */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px; 
+    padding: 0 20px;
+    margin-bottom: 60px;
+}
+
+.category-card {
+    /* Torna o card um bloco para a imagem de fundo/cor */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 200px; 
+    border-radius: 8px;
+    
+    /* Configurações de Fundo/Imagem */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Cores e Tipografia */
+    color: white; /* Texto branco sobre fundo escuro */
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Efeito Overlay para garantir que o texto seja legível (Minimalista) */
+.category-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3); /* Overlay sutil escuro */
+    transition: background 0.3s;
+}
+
+.category-card h3 {
+    position: relative;
+    z-index: 2; /* Fica acima do overlay */
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.category-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.category-card:hover::before {
+    background: rgba(0, 0, 0, 0.5); /* Escurece no hover */
+}

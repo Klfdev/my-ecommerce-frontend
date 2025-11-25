@@ -1,0 +1,124 @@
+/* src/assets/styles/ProductList.css */
+
+/* --- VARIÁVEIS DE TEMA (Minimalista) --- */
+:root {
+    --color-primary: #111111; /* Preto (CTA) */
+    --color-text: #222222;
+    --color-hover: #333333; 
+    --color-secondary-bg: #F7F7F7; /* Fundo suave para filtros */
+    --color-border: #E5E5E5; /* Bordas sutis */
+}
+
+/* 1. LAYOUT PRINCIPAL (FILTROS + GRID) */
+.product-list-main {
+    padding: 20px;
+    max-width: 1400px; /* Largura total de visualização */
+    margin: 0 auto;
+
+    display: grid;
+    /* 1ª Coluna: Filtros (250px) | 2ª Coluna: Produtos (restante) */
+    grid-template-columns: 250px 1fr; 
+    gap: 30px; /* Espaçamento entre os filtros e o grid */
+    align-items: start; /* Alinha o conteúdo ao topo */
+}
+
+/* --- BARRA LATERAL DE FILTROS --- */
+.filters-sidebar {
+    position: sticky; 
+    top: 20px;
+    padding: 20px;
+    background-color: var(--color-secondary-bg); 
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+.filters-sidebar h2 {
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+.filter-group label {
+    font-weight: 500;
+}
+
+.filter-input, .filter-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+
+/* 2. GRID DE PRODUTOS (À Direita) */
+.product-grid {
+    display: grid;
+    /* Grid de cards */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 20px; 
+    padding: 0;
+}
+
+/* --- ESTILO DO PRODUCT CARD --- */
+.product-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease-in-out; 
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-primary); 
+}
+
+.card-body {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.product-name {
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--color-primary); /* Preço em Preto */
+}
+
+/* Botão Adicionar ao Carrinho */
+.add-to-cart-button {
+    background-color: var(--color-primary); /* Botão Preto Sólido */
+    color: white;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-to-cart-button:hover {
+    background-color: var(--color-hover); /* Cinza Escuro no Hover */
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 850px) {
+    .product-list-main {
+        grid-template-columns: 1fr; /* Empilha: Filtros em cima dos produtos */
+    }
+    .filters-sidebar {
+        position: relative; /* Desativa o sticky */
+    }
+}

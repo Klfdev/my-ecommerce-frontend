@@ -1,0 +1,236 @@
+/* src/assets/styles/ProductDetail.css */
+
+/* --- Variáveis de Cor (Garantia de consistência) --- */
+:root {
+    --color-primary: #64C6AE; /* Verde Água Principal (CTA) */
+    --color-text: #222222;
+    --color-danger: #E4002B; /* Vermelho/Marinho para destaque de esgotado */
+}
+
+/* --- Layout Principal da Página --- */
+.detail-container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- 1. Grid de Imagem e Informações (2 Colunas) --- */
+.product-details-grid {
+    display: grid;
+    /* Colunas: 1 parte para imagem | 1.5 partes para info */
+    grid-template-columns: 1fr 1.5fr; 
+    gap: 50px;
+    margin-bottom: 40px;
+    align-items: start; /* Alinha o conteúdo ao topo */
+}
+
+/* 2. Estilo da Imagem */
+.image-gallery {
+    padding: 10px;
+    border: 1px solid var(--color-border, #eee);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.main-product-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* --- 3. Estilos de Informações e Ações --- */
+.info-and-actions {
+    padding-top: 10px;
+}
+
+.product-title {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: var(--color-text);
+}
+
+.product-price-detail {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: var(--color-primary); /* Verde Água em destaque */
+    margin-bottom: 25px;
+}
+
+.product-description h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    color: var(--color-primary);
+}
+
+.product-description ul {
+    list-style: disc;
+    margin-left: 20px;
+    line-height: 1.6;
+    color: var(--color-secondary-text, #555);
+}
+
+.stock-info {
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+/* Estilo do Botão "Adicionar ao Carrinho" Grande */
+.add-to-cart-button-large {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-primary); /* Verde Água */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-button-large:hover:not(:disabled) {
+    background-color: var(--color-hover, #45A086); /* Verde Musgo */
+}
+
+.add-to-cart-button-large:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* --- Responsividade (Para dispositivos menores) --- */
+@media (max-width: 900px) {
+    .product-details-grid {
+        grid-template-columns: 1fr; /* Empilha as colunas */
+    }
+}
+/* src/assets/styles/ProductDetail.css */
+
+/* --- Variáveis de Tema (Garantia de consistência) --- */
+:root {
+    --color-primary: #111111; /* Preto (CTA) */
+    --color-text: #222222;
+    --color-hover: #333333; /* Cinza Escuro (Hover) */
+    --color-border: #E5E5E5; 
+    --color-danger: #E4002B; /* Vermelho para destaque de esgotado */
+}
+
+/* --- Layout Principal da Página --- */
+.detail-container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- 1. Grid de Imagem e Informações (2 Colunas) --- */
+.product-details-grid {
+    display: grid;
+    /* Colunas: 1 parte para imagem | 1.5 partes para info */
+    grid-template-columns: 1fr 1.5fr; 
+    gap: 60px; /* Aumentamos o espaçamento para um visual mais clean */
+    margin-bottom: 60px;
+    align-items: start;
+}
+
+/* 2. Estilo da Imagem */
+.image-gallery {
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-secondary-bg, #F7F7F7); /* Fundo claro para imagem */
+}
+
+.main-product-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+/* --- 3. Estilos de Informações e Ações --- */
+.info-and-actions {
+    padding-top: 10px;
+}
+
+.product-title {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.product-price-detail {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: var(--color-primary); /* Preto Sólido para Alto Contraste */
+    margin-bottom: 30px;
+}
+
+.product-description h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 5px;
+}
+
+.product-description ul {
+    list-style: none; /* Remove bolinhas/pontos */
+    padding: 0;
+    line-height: 1.8;
+}
+
+.product-description ul li {
+    margin-bottom: 5px;
+    font-size: 1rem;
+    color: var(--color-secondary-text, #555);
+}
+
+.stock-info {
+    margin: 25px 0;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Estilo do Botão "Adicionar ao Carrinho" Grande */
+.add-to-cart-button-large {
+    width: 100%;
+    padding: 18px; /* Padding grande para maior destaque */
+    background-color: var(--color-primary); /* Botão Preto Sólido (CTA principal) */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-button-large:hover:not(:disabled) {
+    background-color: var(--color-hover); /* Cinza Escuro no Hover */
+}
+
+.add-to-cart-button-large:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* --- 4. Seção de Avaliações (Abaixo do Grid) --- */
+.reviews-section {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+/* --- Responsividade --- */
+@media (max-width: 900px) {
+    .product-details-grid {
+        grid-template-columns: 1fr; /* Empilha as colunas */
+        gap: 30px;
+    }
+    .product-title {
+        font-size: 2rem;
+    }
+}
